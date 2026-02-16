@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Master Complaint List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="navbar">... (Standard Navbar) ...</div>
+    <div class="container">
+        <h2>📋 Master Complaint Monitor</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Issue</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>C0015</td>
+                    <td>Gutter Overflow</td>
+                    <td>5th Ave</td>
+                    <td><span style="color: blue;">Assigned</span></td>
+                    <td>Jerry A.</td>
+                </tr>
+                <tr>
+                    <td>C0010</td>
+                    <td>Broken Manhole</td>
+                    <td>Main St</td>
+                    <td><span style="color: green;">Completed</span></td>
+                    <td>Suresh K.</td>
+                </tr>
+            </tbody>
+        </table>
+        <br>
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+    </div>
+</body>
+
+</html>

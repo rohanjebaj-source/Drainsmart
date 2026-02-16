@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Task Dashboard - Drainage Service</title>
+    <style>
+         :root {
+            --primary-blue: #0056b3;
+            --secondary-blue: #007bff;
+            --light-blue: #f0f7ff;
+            --success-green: #28a745;
+            --warning-orange: #fd7e14;
+            --dark-grey: #333;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: var(--dark-grey);
+        }
+        /* ---------- NAVBAR DESIGN ---------- */
+        
+        .navbar {
+            width: 100%;
+            background: #003366;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        
+        .logo {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        
+        .navbar ul li {
+            margin-left: 18px;
+        }
+        
+        .navbar ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 8px 14px;
+            font-size: 16px;
+            border-radius: 6px;
+            transition: 0.3s ease-in-out;
+        }
+        
+        .navbar ul li a:hover,
+        .navbar ul li a.active {
+            background: #ffcc00;
+            color: #003366;
+            font-weight: bold;
+        }
+        /* LOGIN MODAL OVERLAY */
+        
+        #loginOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-card h2 {
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .login-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .login-card input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        /* MAIN CONTENT */
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        /* TASK CARDS */
+        
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1max));
+            gap: 20px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 6px solid var(--secondary-blue);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .task-card h3 {
+            margin-top: 0;
+            color: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+        
+        .status-pill {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .status-assigned {
+            background: #e0e0e0;
+            color: #555;
+        }
+        
+        .status-progress {
+            background: #fff4e5;
+            color: var(--warning-orange);
+        }
+        
+        .info-row {
+            margin: 10px 0;
+            font-size: 15px;
+            display: flex;
+        }
+        
+        .info-row strong {
+            width: 120px;
+            color: #555;
+        }
+        /* BUTTONS & FORMS */
+        
+        .update-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            flex-grow: 1;
+        }
+        
+        .btn {
+            background-color: var(--secondary-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-blue);
+        }
+        
+        .worker-badge {
+            display: inline-block;
+            background: var(--light-blue);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 10px;
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loginOverlay">
+        <div class="login-card">
+            <h2>Worker Login</h2>
+            <p>Access your assigned drainage tasks</p>
+            <form onsubmit="event.preventDefault(); document.getElementById('loginOverlay').style.display='none';">
+                <input type="text" placeholder="Worker ID (e.g. 101)" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn" style="width:100%">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="logo">Drainage Service</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="user.html">User</a></li>
+            <li><a href="complaint_tracking.html">Complaint tracking</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="worker.html" class="active">Worker</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <div class="header-flex">
+            <h2>My Allocated Tasks</h2>
+            <div class="worker-badge"><strong>Active Worker:</strong> Jerry (ID: 101)</div>
+        </div>
+
+        <div class="task-grid">
+            <div class="task-card">
+                <h3>
+                    <span>C0015 - Roadside overflow</span>
+                    <span class="status-pill status-assigned">Assigned</span>
+                </h3>
+                <div class="info-row"><strong>Location:</strong> Corner of 5th Ave and B St</div>
+                <div class="info-row"><strong>Description:</strong> Heavy mud build-up reported after rain.</div>
+                <div class="info-row"><strong>Assigned worker:</strong> 102,104</div>
+
+                <form class="update-form">
+                    <select>
+                        <option value="Assigned">Stay Assigned</option>
+                        <option value="In Progress">Start Working</option>
+                        <option value="Completed">Mark Completed</option>
+                    </select>
+                    <button type="button" class="btn" onclick="alert('Status Updated!')">Update</button>
+                </form>
+            </div>
+
+            <div class="task-card" style="border-left-color: var(--warning-orange);">
+                <h3>
+                    <span>C0014 - Drainage blockage</span>
+                    <span class="status-pill status-progress">In Progress</span>
+                </h3>
+                <div class="info-row"><strong>Location:</strong> Sector 7, near water tower</div>
+                <div class="info-row"><strong>Description:</strong> Main pipe blockage affecting 3 houses.</div>
+                <div class="info-row"><strong>Assigned worker:</strong> 103,105</div>
+
+                <form class="update-form">
+                    <select>
+                        <option value="In Progress">Keep In Progress</option>
+                        <option value="Completed">Mark Completed</option>
+                    </select>
+                    <button type="button" class="btn" onclick="alert('Status Updated!')">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

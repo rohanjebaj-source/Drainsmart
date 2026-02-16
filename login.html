@@ -1,0 +1,246 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Drainage Management System</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-blue: #004d99;
+            --secondary-blue: #007bff;
+            --accent-green: #28a745;
+            --bg-light: #f4f7f9;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6f0ff 0%, #ffffff 100%);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Modern Navbar */
+        .navbar {
+            background-color: var(--primary-blue);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar ul li {
+            margin-left: 20px;
+        }
+
+        .navbar ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .navbar ul li a:hover, .navbar ul li a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Container for Login */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border-top: 5px solid var(--secondary-blue);
+        }
+
+        .login-card h2 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .login-card p.subtitle {
+            color: #777;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--secondary-blue);
+            outline: none;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.1);
+        }
+
+        /* Button */
+        .login-btn {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+            transition: transform 0.2s, background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Register Link */
+        .register-link {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .register-link a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Error Message */
+        .error-message {
+            background-color: #fce4e4;
+            color: #cc0000;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            display: none;
+            border: 1px solid #fbc2c2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Drainage Service</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+            <li><a href="user.html">User</a></li>
+            <li><a href="complaint_tracking.html">Tracking</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="worker.html">Worker</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Please enter your credentials to access the portal</p>
+
+            <p class="error-message" id="loginError">Invalid username or password. Please try again.</p>
+
+            <form id="loginForm" action="/login" method="POST">
+                <div class="input-group">
+                    <label for="username">Username / ID</label>
+                    <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your ID">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                </div>
+
+                <button type="submit" class="login-btn">Log In</button>
+            </form>
+
+            <div class="register-link">
+                Citizen reporting a complaint? <a href="/register">Register Here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = function() {
+            // Logic for validation or handling login goes here
+            return true;
+        };
+    </script>
+
+</body>
+</html>

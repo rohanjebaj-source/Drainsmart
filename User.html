@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Drainage Management System</title>
+    <style>
+        /* --- GLOBAL THEME --- */
+        :root {
+            --primary: #004d99;
+            --secondary: #007bff;
+            --success: #28a745;
+            --warning: #f0ad4e;
+            --info: #5bc0de;
+            --bg-light: #f4f7f9;
+            --text-dark: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- NAVIGATION MODULE --- */
+        .navbar {
+            background-color: var(--primary);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .navbar ul li { margin-left: 15px; }
+
+        .navbar ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+        .navbar ul li a:hover, .navbar ul li a.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        /* --- LAYOUT CONTAINERS --- */
+        .page-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--success);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* --- FORM MODULE --- */
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        input[type="text"], 
+        textarea, 
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 5px rgba(0,123,255,0.2);
+        }
+
+        button {
+            background-color: var(--success);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover { background-color: #218838; transform: translateY(-1px); }
+
+        .btn-location {
+            background-color: var(--secondary);
+            margin-top: 10px;
+        }
+
+        /* --- COMPLAINT CARD MODULE --- */
+        .complaint-card {
+            border-left: 5px solid #ddd;
+            background: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            transition: 0.2s;
+        }
+
+        .complaint-card:hover { background: #f1f1f1; }
+
+        .complaint-card h3 { margin: 0 0 10px 0; color: #444; }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-new { background-color: var(--warning); color: white; }
+        .status-assigned { background-color: var(--info); color: white; }
+        .status-completed { background-color: var(--success); color: white; }
+
+        .complaint-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Drainage Service</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="user.html" class="active">User</a></li>
+            <li><a href="complaint_tracking.html">Tracking</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="worker.html">Worker</a></li>
+            <li><a href="report.html">Report</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+    </div>
+
+    <div class="page-wrapper">
+        
+        <div class="container">
+            <h2>Report a Drainage Issue</h2>
+            <form action="/submit_complaint" method="POST">
+                <label for="title">Title / Subject</label>
+                <input type="text" id="title" name="title" required placeholder="e.g., Blocked drain on Main Street">
+
+                <label for="complaintType">Complaint Type</label>
+                <select id="complaintType" name="complaintType" required>
+                    <option value="">-- Select Issue --</option>
+                    <option value="Blockage">Severe Blockage / Clogging</option>
+                    <option value="Overflow">Drain Overflow / Stagnation</option>
+                    <option value="Damage">Drain Damage / Open Manhole</option>
+                    <option value="Other">Other Drainage Issue</option>
+                </select>
+
+                <label for="description">Detailed Description</label>
+                <textarea id="description" name="description" rows="4" required placeholder="Describe the severity and location details..."></textarea>
+
+                <label for="location">Location Details (Address / Landmark)</label>
+                <input type="text" id="location" name="location" required placeholder="123 Main St, near City Park">
+                
+                <button type="button" id="getLocationBtn" class="btn-location">
+                    Capture Current GPS Location
+                </button>
+                
+                <div style="text-align: right;">
+                    <button type="submit">Submit Complaint</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="container">
+            <h2>My Submitted Complaints</h2>
+
+            <div class="complaint-card" style="border-left-color: var(--info);">
+                <h3>Blocked Drainage on Main Street</h3>
+                <p><strong>Status:</strong> <span class="status-badge status-assigned">Assigned</span></p>
+                <div class="complaint-meta">Submitted: 2025-12-10 | Worker: Rajan P.</div>
+                <p>Description: Heavy water logging. The drain cover is partially broken.</p>
+                <button onclick="alert('Viewing details...')">View Details</button>
+            </div>
+
+            <div class="complaint-card" style="border-left-color: var(--success);">
+                <h3>Manhole overflow near school</h3>
+                <p><strong>Status:</strong> <span class="status-badge status-completed">Completed</span></p>
+                <div class="complaint-meta">Submitted: 2025-12-05 | Resolution: Debris removed and lid fixed.</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
